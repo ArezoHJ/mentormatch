@@ -1,0 +1,68 @@
+@startuml
+abstract class User {
+  -id: String
+  -name: String
+  -targetJob: String
+  +getUserType(): String
+}
+
+class Student
+class JobSeeker
+class CareerChanger
+class Mentor {
+  -id: String
+  -name: String
+  -jobTitle: String
+  -industry: String
+  -yearsOfExperience: int
+  -language: String
+  -skills: List<String>
+}
+
+User <|-- Student
+User <|-- JobSeeker
+User <|-- CareerChanger
+
+interface MentorRepository {
+  +add(mentor: Mentor): void
+  +findAll(): List<Mentor>
+}
+
+class InMemoryMentorRepository
+MentorRepository <|.. InMemoryMentorRepository
+InMemoryMentorRepository o-- Mentor
+
+class UserFactory {
+  +createUser(type, id, name, targetJob): User
+}
+class MentorFactory {
+  +createMentor(...): Mentor
+}
+UserFactory ..> User
+MentorFactory ..> Mentor
+
+interface MatchingStrategy {
+  +match(user: User, mentors: List<Mentor>): List<Mentor>
+}
+class JobAndSkillMatchingStrategy
+MatchingStrategy <|.. JobAndSkillMatchingStrategy
+
+class MentorMatcher {
+  -strategy: MatchingStrategy
+  +findMatches(user: User, mentors: List<Mentor>): List<Mentor>
+}
+MentorMatcher o-- MatchingStrategy
+
+class MentorMatchApp
+class MentorMatchFacade {
+  +registerUser(...): User
+  +findMatches(user: User): List<Mentor>
+  +findMatches(user: User, jobFilter: String, skillFilter: String): List<Mentor>
+  +getAllMentors(): List<Mentor>
+}
+
+MentorMatchApp --> MentorMatchFacade
+MentorMatchFacade --> UserFactory
+MentorMatchFacade --> MentorMatcher
+MentorMatchFacade --> MentorRepository
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor "Jobsokande" as Seeker
+actor "Student" as Student
+actor "Karriarbytare" as Career
+
+rectangle MentorMatch {
+  usecase "Registrera användare och mål" as Register
+  usecase "Visa matchade mentorer" as Match
+  usecase "Filtrera på jobbtitel" as JobFilter
+  usecase "Filtrera på kompetens" as SkillFilter
+  usecase "Visa mentorprofil" as Profile
+  usecase "Visa alla mentorer" as All
+}
+
+Seeker --> Register
+Student --> Register
+Career --> Register
+Seeker --> Match
+Student --> Match
+Career --> Match
+Match --> Profile
+Match --> JobFilter
+Match --> SkillFilter
+Seeker --> All
+Student --> All
+Career --> All
+@enduml
