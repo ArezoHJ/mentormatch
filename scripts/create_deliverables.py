@@ -52,8 +52,8 @@ prs.slide_height = Inches(7.5)
 
 add_title_slide(
     prs,
-    "MentorMatch",
-    "Gruppmedlemmar: [Namn 1], [Namn 2], [Namn 3]\nJAVA26 - Projektarbete",
+    "Mentor Match",
+    "Gruppmedlemmar:\nArezo Hazara Jafari \nAya Turkmani \nGiovanni Fiorillo\nJAVA26 - Projektarbete",
 )
 
 add_bullets_slide(prs, "Idé", [
@@ -130,7 +130,7 @@ add_bullets_slide(prs, "Produktdemonstration", [
 ])
 
 add_bullets_slide(prs, "GitHub och inlämning", [
-    "Källkod: [INSATT GITHUB-LANK]",
+    "Källkod: https://github.com/ArezoHJ/mentormatch.git",
     "Klass- och användningsfallsdiagram: docs/",
     "Kravspecifikation: README.md",
     "Demo: kör java -cp out Main",
