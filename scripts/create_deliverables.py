@@ -158,7 +158,7 @@ for slide in prs.slides:
                     story.append(Paragraph(line, styles["Normal"]))
     story.append(Spacer(1, 12))
 
-pdf_path = OUT / "JAVA26-Projektarbete-GruppXX.pdf"
+pdf_path = OUT / "JAVA26-Projektarbete-Grupp3.pdf"
 SimpleDocTemplate(str(pdf_path), pagesize=A4).build(story)
 
 
