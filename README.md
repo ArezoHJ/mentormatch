@@ -25,6 +25,11 @@ java -cp out TestMentorMatch
 - **Repository-mönster:** `MentorRepository` separerar datalagring från affärslogik. `InMemoryMentorRepository` används i prototypen.
 - **Facade-mönster:** `MentorMatchFacade` ger konsolappen ett enkelt gränssnitt för registrering, matchning, filtrering och hämtning av mentorer.
 
+## Diagram
+
+- [Klassdiagram](docs/class-diagram.puml)
+- [Use-case-diagram](docs/use-case-diagram.puml)
+
 ## Kravspecifikation
 
 | Nr | Typ | Krav | Prioritet |
