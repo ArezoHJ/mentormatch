@@ -17,7 +17,7 @@ public class TestMentorMatch {
                 "student", "U1", "Testanvandare", "Javautvecklare");
         Mentor mentor = mentorFactory.createMentor(
                 "M1", "Anna", "Javautvecklare", "IT",
-                8, "Svenska", List.of("Java", "Spring"));
+                8, "Svenska", List.of("Java", "Spring"),"anna@email.se");
 
         MentorMatcher matcher =
                 new MentorMatcher(new JobAndSkillMatchingStrategy());

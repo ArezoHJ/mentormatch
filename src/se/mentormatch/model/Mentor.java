@@ -12,9 +12,10 @@ public class Mentor {
     private final int yearsOfExperience;
     private final String language;
     private final List<String> skills;
+    private final String email;
 
     public Mentor(String id, String name, String jobTitle, String industry,
-                  int yearsOfExperience, String language, List<String> skills) {
+                  int yearsOfExperience, String language, List<String> skills, String email) {
         this.id = id;
         this.name = name;
         this.jobTitle = jobTitle;
@@ -22,6 +23,7 @@ public class Mentor {
         this.yearsOfExperience = yearsOfExperience;
         this.language = language;
         this.skills = new ArrayList<>(skills);
+        this.email = email;
     }
 
     public String getId() { return id; }
@@ -32,10 +34,14 @@ public class Mentor {
     public String getLanguage() { return language; }
     public List<String> getSkills() { return Collections.unmodifiableList(skills); }
 
+    public String getEmail() {
+        return email;
+    }
+
     @Override
     public String toString() {
-        return name + " - " + jobTitle + " (" + industry + "), "
-                + yearsOfExperience + " ar erfarenhet, " + language
-                + ", kompetenser: " + String.join(", ", skills);
+        return getName() + " - " + getJobTitle() + " (" + getIndustry() + "), "
+                + ", <" + getEmail() + ">" + getYearsOfExperience() + " ar erfarenhet, " + getLanguage()
+                + ", kompetenser: " + String.join(", ", getSkills());
     }
 }
