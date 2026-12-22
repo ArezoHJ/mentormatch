@@ -52,8 +52,8 @@ prs.slide_height = Inches(7.5)
 
 add_title_slide(
     prs,
-    "MentorMatch",
-    "Gruppmedlemmar: [Namn 1], [Namn 2], [Namn 3]\nJAVA26 - Projektarbete",
+    "Mentor Match",
+    "Gruppmedlemmar:\nArezo Hazara Jafari \nAya Turkmani \nGiovanni Fiorillo\nJAVA26 - Projektarbete",
 )
 
 add_bullets_slide(prs, "Idé", [
@@ -130,7 +130,7 @@ add_bullets_slide(prs, "Produktdemonstration", [
 ])
 
 add_bullets_slide(prs, "GitHub och inlämning", [
-    "Källkod: [INSATT GITHUB-LANK]",
+    "Källkod: https://github.com/ArezoHJ/mentormatch.git",
     "Klass- och användningsfallsdiagram: docs/",
     "Kravspecifikation: README.md",
     "Demo: kör java -cp out Main",
@@ -158,7 +158,7 @@ for slide in prs.slides:
                     story.append(Paragraph(line, styles["Normal"]))
     story.append(Spacer(1, 12))
 
-pdf_path = OUT / "JAVA26-Projektarbete-GruppXX.pdf"
+pdf_path = OUT / "JAVA26-Projektarbete-Grupp3.pdf"
 SimpleDocTemplate(str(pdf_path), pagesize=A4).build(story)
 
 
