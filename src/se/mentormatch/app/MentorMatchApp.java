@@ -105,16 +105,16 @@ public class MentorMatchApp {
     private void seedMentors() {
         repository.add(mentorFactory.createMentor(
                 "M1", "Anna Andersson", "Javautvecklare", "IT",
-                8, "Svenska", List.of("Java", "Spring", "SQL")));
+                8, "Svenska", List.of("Java", "Spring", "SQL"),"anna@email.se"));
         repository.add(mentorFactory.createMentor(
                 "M2", "Erik Karlsson", "Frontendutvecklare", "IT",
-                6, "Svenska", List.of("JavaScript", "React", "UX")));
+                6, "Svenska", List.of("JavaScript", "React", "UX"), "erik@email.se"));
         repository.add(mentorFactory.createMentor(
                 "M3", "Sara Lind", "Produktchef", "Teknik",
-                10, "Engelska", List.of("Produktstrategi", "Agila metoder", "UX")));
+                10, "Engelska", List.of("Produktstrategi", "Agila metoder", "UX"),"sara@email.se"));
         repository.add(mentorFactory.createMentor(
                 "M4", "Jonas Berg", "Dataanalytiker", "Finans",
-                7, "Svenska", List.of("Python", "SQL", "Business intelligence")));
+                7, "Svenska", List.of("Python", "SQL", "Business intelligence"), "jonas@email.se"));
     }
 
     private String normalize(String value) {
