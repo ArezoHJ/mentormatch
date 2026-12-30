@@ -7,6 +7,7 @@ import se.mentormatch.factory.UserFactory;
 import se.mentormatch.matching.MentorMatcher;
 import se.mentormatch.model.Mentor;
 import se.mentormatch.model.User;
+import se.mentormatch.model.UserType;
 import se.mentormatch.repository.MentorRepository;
 
 public class MentorMatchFacade {
@@ -22,8 +23,10 @@ public class MentorMatchFacade {
         this.mentorMatcher = mentorMatcher;
     }
 
-    public User registerUser(String type, String id,
+
+    public User registerUser(UserType type, String id,
                              String name, String targetJob) {
+
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Namnet far inte vara tomt.");
         }
