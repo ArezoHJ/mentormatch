@@ -1,9 +1,9 @@
 package se.mentormatch.app;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
+
 import se.mentormatch.factory.MentorFactory;
 import se.mentormatch.factory.UserFactory;
 import se.mentormatch.matching.JobAndSkillMatchingStrategy;
@@ -11,6 +11,7 @@ import se.mentormatch.matching.MentorMatcher;
 import se.mentormatch.facade.MentorMatchFacade;
 import se.mentormatch.model.Mentor;
 import se.mentormatch.model.User;
+import se.mentormatch.model.UserType;
 import se.mentormatch.repository.InMemoryMentorRepository;
 import se.mentormatch.repository.MentorRepository;
 
@@ -46,22 +47,47 @@ public class MentorMatchApp {
     }
 
     private User registerUser() {
-        System.out.print("Namn: ");
-        String name = scanner.nextLine().trim();
+        String name = getTypedInput("Namn: ");
 
-        System.out.print("Anvandartyp (student, arbetssokande, karriarbytare): ");
-        String type = scanner.nextLine().trim();
+        UserType type = getTypedUserType();
 
-        System.out.print("Onskad jobbtitel: ");
-        String targetJob = scanner.nextLine().trim();
+        String targetJob = getTypedInput("Önskad jobbtitel: ");
 
-        try {
             return facade.registerUser(type, "U1", name, targetJob);
-        } catch (IllegalArgumentException exception) {
-            System.out.println(exception.getMessage());
-            return facade.registerUser("student", "U1", name, targetJob);
+
+    }
+
+    private String getTypedInput(String message) {
+        System.out.print(message);
+        String input = scanner.nextLine().trim();
+        while (input.isBlank()) {
+            System.out.println("Fälter får inte vara tomt. Försök igen.");
+            System.out.print(message);
+            input = scanner.nextLine().trim();
+        }
+        return input;
+    }
+
+    private UserType getTypedUserType() {
+        while (true) {
+            System.out.println("Skriv 1 för student, 2 för arbetssökande eller 3 för karriärbytare");
+            String input = scanner.nextLine().trim();
+
+            switch (input) {
+                case "1":
+                    return UserType.STUDENT;
+                case "2":
+                    return UserType.JOB_SEEKER;
+                case "3":
+                    return UserType.CAREER_CHANGER;
+                default:
+                    System.out.println("Ogiltigt val. Försök igen.");
+            }
         }
     }
+
+
+
 
     private void printMenu() {
         System.out.println();
