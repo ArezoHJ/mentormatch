@@ -44,23 +44,59 @@ public class MentorMatchApp {
         }
         System.out.println("Tack for att du anvande MentorMatch!");
     }
-
     private User registerUser() {
-        System.out.print("Namn: ");
+        System.out.println("\n=== Registrering ===");
+
+        System.out.print("Ange ditt namn: ");
         String name = scanner.nextLine().trim();
 
-        System.out.print("Anvandartyp (student, arbetssokande, karriarbytare): ");
-        String type = scanner.nextLine().trim();
+        System.out.println("\nVälj användartyp:");
+        System.out.println("1. Student");
+        System.out.println("2. Arbetssökande");
+        System.out.println("3. Karriärbytare");
+        System.out.print("Ditt val: ");
 
-        System.out.print("Onskad jobbtitel: ");
-        String targetJob = scanner.nextLine().trim();
+        String type;
+        while (true) {
+            String choice = scanner.nextLine().trim();
 
-        try {
-            return facade.registerUser(type, "U1", name, targetJob);
-        } catch (IllegalArgumentException exception) {
-            System.out.println(exception.getMessage());
-            return facade.registerUser("student", "U1", name, targetJob);
+            switch (choice) {
+                case "1" -> type = "student";
+                case "2" -> type = "arbetssokande";
+                case "3" -> type = "karriarbytare";
+                default -> {
+                    System.out.print("Ogiltigt val. Välj 1, 2 eller 3: ");
+                    continue;
+                }
+            }
+            break;
         }
+
+        System.out.println("\nVälj önskad jobbtitel:");
+        System.out.println("1. Javautvecklare");
+        System.out.println("2. Frontendutvecklare");
+        System.out.println("3. Produktchef");
+        System.out.println("4. Dataanalytiker");
+        System.out.print("Ditt val: ");
+
+        String targetJob;
+        while (true) {
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1" -> targetJob = "Javautvecklare";
+                case "2" -> targetJob = "Frontendutvecklare";
+                case "3" -> targetJob = "Produktchef";
+                case "4" -> targetJob = "Dataanalytiker";
+                default -> {
+                    System.out.print("Ogiltigt val. Välj 1–4: ");
+                    continue;
+                }
+            }
+            break;
+        }
+
+        return facade.registerUser(type, "U1", name, targetJob);
     }
 
     private void printMenu() {
@@ -72,12 +108,38 @@ public class MentorMatchApp {
         System.out.print("Val: ");
     }
 
+
     private void filterAndShow(User user) {
-        System.out.print("Filtrera pa jobbtitel (tomt = inget filter): ");
-        String jobTitle = scanner.nextLine().trim();
-        System.out.print("Filtrera pa kompetens (tomt = inget filter): ");
-        String skill = scanner.nextLine().trim();
-        showMatches(user, normalize(jobTitle), normalize(skill));
+        System.out.println("\n=== Filtrera mentorer ===");
+
+        String jobTitle = chooseFilter(
+                "Välj jobbtitel:",
+                List.of("Javautvecklare", "Frontendutvecklare",
+                        "Produktchef", "Dataanalytiker"));
+
+        String skill = chooseFilter(
+                "Välj kompetens:",
+                List.of("Java", "Spring", "SQL", "JavaScript",
+                        "React", "UX", "Python"));
+
+        String industry = chooseFilter(
+                "Välj bransch:",
+                List.of("IT", "Teknik", "Finans"));
+
+        String language = chooseFilter(
+                "Välj språk:",
+                List.of("Svenska", "Engelska"));
+
+        List<Mentor> filtered = facade.findMatches(
+                user, jobTitle, skill, industry, language);
+
+        System.out.println("\n=== Sökresultat ===");
+
+        if (filtered.isEmpty()) {
+            System.out.println("Inga mentorer matchade dina val.");
+        } else {
+            printMentors(filtered);
+        }
     }
 
     private void showMatches(User user, String jobFilter, String skillFilter) {
@@ -119,5 +181,36 @@ public class MentorMatchApp {
 
     private String normalize(String value) {
         return value == null ? "" : value.toLowerCase(Locale.ROOT).trim();
+    }
+
+    private String chooseFilter(String title, List<String> options) {
+        System.out.println("\n" + title);
+
+        for (int i = 0; i < options.size(); i++) {
+            System.out.println((i + 1) + ". " + options.get(i));
+        }
+
+        System.out.println((options.size() + 1) + ". Alla");
+
+        while (true) {
+            System.out.print("Ditt val: ");
+            String choice = scanner.nextLine().trim();
+
+            try {
+                int selected = Integer.parseInt(choice);
+
+                if (selected == options.size() + 1) {
+                    return "";
+                }
+
+                if (selected >= 1 && selected <= options.size()) {
+                    return options.get(selected - 1);
+                }
+            } catch (NumberFormatException ignored) {
+                // Ogiltig inmatning
+            }
+
+            System.out.println("Ogiltigt val. Försök igen.");
+        }
     }
 }

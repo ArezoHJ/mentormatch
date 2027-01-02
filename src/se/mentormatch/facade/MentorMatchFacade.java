@@ -64,6 +64,45 @@ public class MentorMatchFacade {
         return filtered;
     }
 
+    public List<Mentor> findMatches(User user,
+                                    String jobTitleFilter,
+                                    String skillFilter,
+                                    String industryFilter,
+                                    String languageFilter) {
+
+        List<Mentor> matches = findMatches(user);
+        List<Mentor> filtered = new ArrayList<>();
+
+        String normalizedJob = normalize(jobTitleFilter);
+        String normalizedSkill = normalize(skillFilter);
+        String normalizedIndustry = normalize(industryFilter);
+        String normalizedLanguage = normalize(languageFilter);
+
+        for (Mentor mentor : matches) {
+
+            boolean jobMatches = normalizedJob.isBlank()
+                    || normalize(mentor.getJobTitle()).contains(normalizedJob);
+
+            boolean skillMatches = normalizedSkill.isBlank()
+                    || mentor.getSkills().stream()
+                    .map(this::normalize)
+                    .anyMatch(skill -> skill.contains(normalizedSkill));
+
+            boolean industryMatches = normalizedIndustry.isBlank()
+                    || normalize(mentor.getIndustry()).contains(normalizedIndustry);
+
+            boolean languageMatches = normalizedLanguage.isBlank()
+                    || normalize(mentor.getLanguage()).contains(normalizedLanguage);
+
+            if (jobMatches && skillMatches && industryMatches && languageMatches) {
+                filtered.add(mentor);
+            }
+        }
+
+        return filtered;
+    }
+
+
     public List<Mentor> getAllMentors() {
         return mentorRepository.findAll();
     }
